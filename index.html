@@ -265,6 +265,35 @@ And if I get to live this journey all over again, I would still choose you, Mahi
     sections.forEach(s => observer.observe(s));
   }
   revealSections();
+    const unlockTime = new Date("2026-12-23T00:00:00+05:30").getTime();
+
+  if (Date.now() < unlockTime) {
+    const lock = document.createElement("div");
+    lock.id = "countdownLock";
+    lock.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,#fff 0,#ffe8f0 45%,#eadfff 100%);color:#9b4567;font-family:Georgia,serif;";
+    lock.innerHTML = `
+      <div style="font-size:20px;letter-spacing:.4em;color:#c77b9b;margin-bottom:14px;">✦ · ✧ · ✦</div>
+      <h2 style="font-weight:normal;font-size:clamp(1.6rem,6vw,2.4rem);margin:0 0 10px;">A little surprise is waiting… ❤️</h2>
+      <p style="color:#70485b;margin:0 0 22px;font-size:1rem;">It unlocks at midnight, 23 December</p>
+      <div id="timerText" style="font-size:clamp(2rem,9vw,3.4rem);letter-spacing:2px;color:#a34269;background:#ffffffcc;padding:14px 28px;border-radius:18px;box-shadow:0 12px 30px #9f648322;">00:00:00</div>
+    `;
+    document.body.appendChild(lock);
+
+    const timer = setInterval(() => {
+      const diff = unlockTime - Date.now();
+      if (diff <= 0) {
+        clearInterval(timer);
+        lock.remove();
+        spawnHearts(20);
+        return;
+      }
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      document.getElementById("timerText").textContent = `${h} : ${m} : ${s}`;
+    }, 1000);
+  }
+  
 </script>
 </body>
 </html>
