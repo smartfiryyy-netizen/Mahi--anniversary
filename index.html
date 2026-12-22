@@ -54,6 +54,64 @@ section{text-align:center;padding:48px 0}.kicker{font:11px Arial;letter-spacing:
 @media(max-width:390px){.fairytale-scene{height:330px}.doll{transform:scale(.85);transform-origin:bottom left}.heart-frame{top:24px}.grand-table{bottom:43px}}
 @media(prefers-reduced-motion:reduce){.intro-screen *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* CINEMATIC ANNIVERSARY UPGRADE */
+:root{--gold:#d8b36a;--rose:#c45b80;--ink:#684456}
+body{background:radial-gradient(ellipse at 15% 8%,#fff 0,transparent 35%),linear-gradient(145deg,#fff4f7,#f1e8fa 52%,#fff7e8);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.26;background-image:radial-gradient(#d5a65e 1px,transparent 1px),radial-gradient(#d68aa7 1px,transparent 1px);background-size:47px 47px,71px 71px;background-position:0 0,22px 29px;animation:star-drift 28s linear infinite}
+@keyframes star-drift{to{background-position:180px 220px,-130px 160px}}
+.wrap{position:relative;z-index:1}
+.hero{position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#d6ad6a;font-size:28px;animation:orbit 7s ease-in-out infinite}
+.hero:before{top:18%;left:9%}.hero:after{right:8%;bottom:18%;animation-delay:-3s}
+@keyframes orbit{50%{transform:translate(18px,-22px) rotate(90deg);opacity:.35}}
+section{position:relative;isolation:isolate}
+section:before{content:"";position:absolute;z-index:-1;inset:20px -8px;border-radius:34px;background:linear-gradient(135deg,#ffffff70,#fff7f0a0);border:1px solid #fff8;box-shadow:0 15px 45px #9d64831a;opacity:0;transform:translateY(25px);transition:1s}
+section.in-view:before{opacity:1;transform:none}
+section>*{transition:transform .7s ease,opacity .7s ease}
+section:not(.in-view)>*:not(.kicker){opacity:.25;transform:translateY(18px)}
+section.in-view>*{opacity:1;transform:none}
+section .kicker{letter-spacing:.28em;color:#b17b55}
+h2{position:relative;display:inline-block}
+h2:after{content:"";position:absolute;left:50%;bottom:-9px;width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transition:width 1s .2s;transform:translateX(-50%)}
+section.in-view h2:after{width:85%}
+.card,.polaroid{transition:transform .5s,box-shadow .5s;transform-style:preserve-3d}
+.card:hover,.polaroid:hover{transform:translateY(-8px) rotate(1deg);box-shadow:0 22px 45px #80556b38}
+.photo{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s;filter:saturate(.92)}
+.polaroid:hover .photo{transform:scale(1.035);filter:saturate(1.12)}
+.flower{display:inline-block;transform-origin:50% 90%;animation:flower-sway 3s ease-in-out infinite;filter:drop-shadow(0 5px 5px #9d648322)}
+.flower:nth-child(even){animation-delay:-1.4s}
+@keyframes flower-sway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(6deg) translateY(-7px)}}
+.flower:active{transform:scale(1.3) rotate(12deg)}
+#flowerNote{min-height:30px;color:#a34e70;font-style:italic;animation:note-glow 2.5s infinite}
+@keyframes note-glow{50%{text-shadow:0 0 12px #e7a8bf}}
+#envelope{font-size:76px;filter:drop-shadow(0 10px 12px #9d648344);animation:envelope-float 2.8s ease-in-out infinite}
+@keyframes envelope-float{50%{transform:translateY(-12px) rotate(4deg)}}
+.letter{border:1px solid #ead5b4;box-shadow:0 15px 45px #8b5d4930;background:linear-gradient(135deg,#fffefa,#fff7ed);transform-origin:top center}
+.letter.show{animation:letter-open 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes letter-open{0%{opacity:0;transform:perspective(700px) rotateX(-18deg) translateY(-20px)}100%{opacity:1;transform:none}}
+.end-heart{color:#d64f7d;text-shadow:0 0 18px #f2a6c1;animation:beat 1.15s infinite}
+footer{position:relative;z-index:1;color:#9c5875;text-shadow:0 2px 12px #fff}
+.finale-glow{display:block;margin:16px auto;width:90px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 18px var(--gold)}
+.ambient-petal{position:fixed;top:-35px;z-index:0;pointer-events:none;animation:petal-fall linear forwards;opacity:.75}
+@keyframes petal-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(620deg);opacity:.05}}
+.sparkle-burst{position:fixed;z-index:40;pointer-events:none;color:#d5a34e;font-size:18px;animation:burst 1.1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.1) rotate(180deg);opacity:0}}
+.intro-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#ffffff55 48%,transparent 70%);transform:translateX(-120%);animation:screen-shimmer 7s ease-in-out infinite}
+@keyframes screen-shimmer{55%,100%{transform:translateX(120%)}}
+.scene-glow{animation:glow-pulse 3.5s ease-in-out infinite}
+@keyframes glow-pulse{50%{transform:translateX(-50%) scale(1.18);opacity:.7}}
+.heart-frame{animation:heart-hover 3.2s ease-in-out infinite}
+@keyframes heart-hover{50%{translate:0 -9px}}
+#intro.scene-running .heart-frame{animation:none}
+.doll svg{animation:doll-bob .45s ease-in-out infinite alternate}
+@keyframes doll-bob{to{translate:0 -3px}}
+#intro.scene-running .doll svg{animation:doll-bob .3s ease-in-out infinite alternate}
+.fired-arrow{filter:drop-shadow(0 0 8px #e8bf75)}
+#intro.heart-hit .heart-spark{animation:spark-explode .8s ease-out 2}
+@keyframes spark-explode{to{transform:scale(3) rotate(90deg);opacity:0}}
+@media(max-width:520px){section{padding:38px 8px}.card{padding:12px}.polaroid{max-width:92%}}
+
 </style></head><body>
 <div id="intro" class="intro-screen">
   <div class="intro-stars">✦　·　✧　·　✦</div>
@@ -108,61 +166,4 @@ section{text-align:center;padding:48px 0}.kicker{font:11px Arial;letter-spacing:
 <main class="wrap"><header class="hero"><div class="kicker">a little something made for you</div><h1>A Little Universe<br>Called You ❤️</h1><p class="sub">Some memories deserve their own little place. I made this one for us.</p><button class="primary" id="open">Open your surprise ✨</button></header>
 <section><div class="kicker">chapter one</div><h2>The day it all began</h2><p>Every lovely story has a first little moment. This one is ours.</p><div class="card"><video controls playsinline preload="metadata"><source src="assets/first-conversation.mp4" type="video/mp4"></video><p>Our first conversation — the beginning of a memory. ❤️</p></div></section>
 <section><div class="kicker">chapter two</div><h2>A moment to keep</h2><div class="polaroid"><img class="photo" src="assets/couple-selfie.webp" alt="The two of us"><div class="caption">One frame, a whole lot of memories. ❤️</div></div><div class="polaroid"><img class="photo" src="assets/her-portrait.jpg" alt="A portrait"><div class="caption">A little pause, just to admire this moment. 🌸</div></div></section>
-<section><div class="kicker">chapter three</div><h2>Pick a little flower 🌼</h2><p>Each flower is hiding a tiny note. Tap and see.</p><div class="grid"><div class="card"><button class="flower" data-note="You make ordinary moments feel special. ❤️">🌷</button></div><div class="card"><button class="flower" data-note="I hope you never forget how appreciated you are. ✨">🌼</button></div><div class="card"><button class="flower" data-note="Your smile has a way of making a day brighter.">🌻</button></div><div class="card"><button class="flower" data-note="Here’s to more little memories together. 💗">🌸</button></div></div><p id="flowerNote">Choose any flower…</p><div class="polaroid"><img class="photo" src="assets/yellow-flower.webp" alt="A yellow flower"><div class="caption">A little sunshine, saved here. 🌼</div></div></section>
-<section><div class="kicker">the words I want you to keep</div><h2>A letter for you, Mahi 💌</h2><button class="flower" id="envelope" aria-label="Open the letter">💌</button><p>Tap the envelope… there’s something from my heart.</p><div class="letter" id="letter"><h3 class="letter-title">Two Years of Us ❤️</h3>Dear Mahi,
-
-You made my life truly special. You showed me a beautiful path in life, a path on which I want to keep moving forward, with you by my side.
-
-Every moment of our journey so far has been like a roller coaster. Sometimes life took us up, sometimes it brought us down, but through every twist and turn, we chose to hold each other's hands and keep moving forward.
-
-We've had our beautiful moments, our little arguments, our ups and downs, but one thing has remained constant — we never stopped choosing each other.
-
-And if I get to live this journey all over again, I would still choose you, Mahi. Every single time.
-
-<div class="signature">With all my love,<strong>Your person, always… ❤️</strong>Two years down, a lifetime of memories to create.<span class="end-heart">♥</span><div class="end-note">Our story is still being written…</div><strong>Forever yours. ✨</strong></div></div></section><footer style="text-align:center;padding:30px">Two years, countless memories, one beautiful story. ❤️</footer></main>
-<script>
-function hearts(n){for(let i=0;i<n;i++){let e=document.createElement('span');e.className='heart';e.textContent=['💗','💕','✨','❤️'][Math.floor(Math.random()*4)];e.style.left=Math.random()*95+'vw';e.style.bottom='-20px';e.style.fontSize=(14+Math.random()*18)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}}
-let soundCtx;
-function sound(type){
-  try{
-    soundCtx=soundCtx||new (window.AudioContext||window.webkitAudioContext)();
-    if(soundCtx.state==="suspended") soundCtx.resume();
-    const now=soundCtx.currentTime;
-    if(type==="slide"){
-      const length=.8, count=Math.floor(soundCtx.sampleRate*length);
-      const buffer=soundCtx.createBuffer(1,count,soundCtx.sampleRate), data=buffer.getChannelData(0);
-      for(let i=0;i<count;i++){const fade=1-i/count;data[i]=(Math.random()*2-1)*fade*.45;}
-      const noise=soundCtx.createBufferSource();noise.buffer=buffer;
-      const filter=soundCtx.createBiquadFilter();filter.type="lowpass";filter.frequency.setValueAtTime(900,now);filter.frequency.exponentialRampToValueAtTime(180,now+.75);
-      const gain=soundCtx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.18,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.8);
-      noise.connect(filter);filter.connect(gain);gain.connect(soundCtx.destination);noise.start(now);noise.stop(now+.82);
-    }else{
-      const osc=soundCtx.createOscillator(), gain=soundCtx.createGain();
-      osc.type="triangle";osc.frequency.setValueAtTime(145,now);osc.frequency.exponentialRampToValueAtTime(48,now+.22);
-      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.42,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+.3);
-      osc.connect(gain);gain.connect(soundCtx.destination);osc.start(now);osc.stop(now+.32);
-    }
-  }catch(e){}
-}
-let sceneStarted=false;
-document.getElementById('shoot').onclick=()=>{
-  if(sceneStarted)return;sceneStarted=true;
-  const intro=document.getElementById('intro');
-  intro.classList.add('scene-running');
-  document.getElementById('prompt').textContent='A little magic is on its way…';
-  sound('slide');
-  setTimeout(()=>sound('slide'),850);
-  setTimeout(()=>{
-    sound('hit');intro.classList.add('heart-hit');hearts(22);
-    document.getElementById('prompt').textContent='A little surprise, just for you…';
-  },2700);
-  setTimeout(()=>{
-    document.getElementById('reveal').classList.add('show');
-    document.getElementById('shoot').style.display='none';
-  },3450);
-};
-document.getElementById('enter').onclick=()=>{document.getElementById('intro').classList.add('dismiss');hearts(20)};
-document.getElementById('open').onclick=()=>document.querySelector('section').scrollIntoView({behavior:'smooth'});
-document.querySelectorAll('.flower[data-note]').forEach(b=>b.onclick=()=>{document.getElementById('flowerNote').textContent=b.dataset.note;hearts(5)});
-document.getElementById('envelope').onclick=()=>document.getElementById('letter').classList.toggle('show');
-</script></body></html>
+<section><div class="kicker">chapter three</div><h2>Pick a little flower 🌼</h2><p>Each flower is hiding a tiny note. Tap and see.</p><div class="grid"><div class="card"><button class="flower" data-note="You make ordinary moments feel special. ❤️">🌷</button></div><div class="card"><button class="flower" data-note="I hope you never forget how appreciated you are. ✨">🌼</button></div><div class="card"><button class="flower" data-note="Your smile has a way of making a day brighter.">🌻</button></div><div class="card"><button class="flower" data-note="Here’s to more little memories together. 💗">🌸</button></div></div><p id="flowerNote">Choose any flower…</p><div class="polaroid"><img class="photo" src="assets/yellow-flower.webp" alt="A yellow flower"><div class="captio
