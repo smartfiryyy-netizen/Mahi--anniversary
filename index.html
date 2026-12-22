@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff0f5"><title>A Little Universe Called You ❤️</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="theme-color" content="#fff0f5"><title>A Little Universe Called You ❤️</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#58394a;font-family:Georgia,serif;background:linear-gradient(145deg,#fff4f6,#f3eaff,#fff8e9);min-height:100vh}
 button{font:inherit;cursor:pointer}.wrap{width:min(720px,100%);margin:auto;padding:22px 18px 55px}.hero{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -160,10 +160,10 @@ footer{position:relative;z-index:1;color:#9c5875;text-shadow:0 2px 12px #fff}
     <div class="scene-caption" id="prompt">A little heart holds a little surprise…</div>
   </div>
 
-  <button class="shoot-btn start-scene" id="shoot"><span>✧</span> Begin the surprise</button>
-  <div class="reveal-photo" id="reveal"><img src="assets/mahi-opening.jpg" alt="Mahi"><p>There you are, Mahi…<br><span>The most beautiful part of my little universe. ❤️</span></p><button class="primary" id="enter">Enter our little world ✨</button></div>
+  <button class="shoot-btn start-scene" id="shoot" type="button" onclick="startSurprise()"><span>✧</span> Begin the surprise</button>
+  <div class="reveal-photo" id="reveal"><img src="assets/mahi-opening.jpg" alt="Mahi"><p>There you are, Mahi…<br><span>The most beautiful part of my little universe. ❤️</span></p><button class="primary" id="enter" type="button" onclick="enterWorld()">Enter our little world ✨</button></div>
 </div>
-<main class="wrap"><header class="hero"><div class="kicker">a little something made for you</div><h1>A Little Universe<br>Called You ❤️</h1><p class="sub">Some memories deserve their own little place. I made this one for us.</p><button class="primary" id="open">Open your surprise ✨</button></header>
+<main class="wrap"><header class="hero"><div class="kicker">a little something made for you</div><h1>A Little Universe<br>Called You ❤️</h1><p class="sub">Some memories deserve their own little place. I made this one for us.</p><button class="primary" id="open" type="button" onclick="openSurprise()">Open your surprise ✨</button></header>
 <section><div class="kicker">chapter one</div><h2>The day it all began</h2><p>Every lovely story has a first little moment. This one is ours.</p><div class="card"><video controls playsinline preload="metadata"><source src="assets/first-conversation.mp4" type="video/mp4"></video><p>Our first conversation — the beginning of a memory. ❤️</p></div></section>
 <section><div class="kicker">chapter two</div><h2>A moment to keep</h2><div class="polaroid"><img class="photo" src="assets/couple-selfie.webp" alt="The two of us"><div class="caption">One frame, a whole lot of memories. ❤️</div></div><div class="polaroid"><img class="photo" src="assets/her-portrait.jpg" alt="A portrait"><div class="caption">A little pause, just to admire this moment. 🌸</div></div></section>
-<section><div class="kicker">chapter three</div><h2>Pick a little flower 🌼</h2><p>Each flower is hiding a tiny note. Tap and see.</p><div class="grid"><div class="card"><button class="flower" data-note="You make ordinary moments feel special. ❤️">🌷</button></div><div class="card"><button class="flower" data-note="I hope you never forget how appreciated you are. ✨">🌼</button></div><div class="card"><button class="flower" data-note="Your smile has a way of making a day brighter.">🌻</button></div><div class="card"><button class="flower" data-note="Here’s to more little memories together. 💗">🌸</button></div></div><p id="flowerNote">Choose any flower…</p><div class="polaroid"><img class="photo" src="
+<section><div class="kicker">chapter three</div><h2>Pick a little flower 🌼</h2><p>Each flower is hiding a tiny note. Tap and see.</p><div class="grid"><div class="card"><button class="flower" type="button" onclick="pickFlower(this)" data-note="You make ordinary moments feel special. ❤️">🌷</button></div><div class="card"><button class="flower" type="button" onclick="pickFlower(this)" data-note="I hope you never forget how appreciated you are. ✨">🌼</button></div><div class="card"><button class="flower" type="
