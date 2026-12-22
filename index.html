@@ -167,14 +167,13 @@ footer{position:relative;z-index:1;color:#9c5875;text-shadow:0 2px 12px #fff}
 <section><div class="kicker">chapter one</div><h2>The day it all began</h2><p>Every lovely story has a first little moment. This one is ours.</p><div class="card"><video controls playsinline preload="metadata"><source src="assets/first-conversation.mp4" type="video/mp4"></video><p>Our first conversation — the beginning of a memory. ❤️</p></div></section>
 <section><div class="kicker">chapter two</div><h2>A moment to keep</h2><div class="polaroid"><img class="photo" src="assets/couple-selfie.webp" alt="The two of us"><div class="caption">One frame, a whole lot of memories. ❤️</div></div><div class="polaroid"><img class="photo" src="assets/her-portrait.jpg" alt="A portrait"><div class="caption">A little pause, just to admire this moment. 🌸</div></div></section>
 <section><div class="kicker">chapter three</div><h2>Pick a little flower 🌼</h2><p>Each flower is hiding a tiny note. Tap and see.</p><div class="grid"><div class="card"><button class="flower" type="button" onclick="pickFlower(this)" data-note="You make ordinary moments feel special. ❤️">🌷</button></div><div class="card"><button class="flower" type="button" onclick="pickFlower(this)" data-note="I hope you never forget how appreciated you are. ✨">🌼</button></div><div class="card"><button class="flower" type="
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <!-- Chapter three ko complete karein -->
-<button class="flower" type="button" onclick="pickFlower(this)" data-note="Your smile is literally my favorite thing. 😊">🌸</button></div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+  <button class="flower" type="button" onclick="pickFlower(this)" data-note="Your smile is literally my favorite thing. 😊">🌸</button></div>
 <div class="card"><button class="flower" type="button" onclick="pickFlower(this)" data-note="Thank you for being you, always. 🤍">🌹</button></div>
 </div>
 <p id="flowerNote">Tap a flower above to read its note…</p>
 </section>
 
-<!-- Chapter four: Love Letter -->
 <section>
   <div class="kicker">chapter four</div>
   <h2>A little letter for you</h2>
@@ -194,7 +193,6 @@ footer{position:relative;z-index:1;color:#9c5875;text-shadow:0 2px 12px #fff}
 </footer>
 </main>
 
-<!-- YE SCRIPT MISSING THI -->
 <script>
   function startSurprise() {
     const intro = document.getElementById('intro');
@@ -252,7 +250,6 @@ footer{position:relative;z-index:1;color:#9c5875;text-shadow:0 2px 12px #fff}
     }
   }
 
-  // Scroll animation for sections
   function revealSections() {
     const sections = document.querySelectorAll('section');
     const observer = new IntersectionObserver((entries) => {
