@@ -167,3 +167,103 @@ footer{position:relative;z-index:1;color:#9c5875;text-shadow:0 2px 12px #fff}
 <section><div class="kicker">chapter one</div><h2>The day it all began</h2><p>Every lovely story has a first little moment. This one is ours.</p><div class="card"><video controls playsinline preload="metadata"><source src="assets/first-conversation.mp4" type="video/mp4"></video><p>Our first conversation — the beginning of a memory. ❤️</p></div></section>
 <section><div class="kicker">chapter two</div><h2>A moment to keep</h2><div class="polaroid"><img class="photo" src="assets/couple-selfie.webp" alt="The two of us"><div class="caption">One frame, a whole lot of memories. ❤️</div></div><div class="polaroid"><img class="photo" src="assets/her-portrait.jpg" alt="A portrait"><div class="caption">A little pause, just to admire this moment. 🌸</div></div></section>
 <section><div class="kicker">chapter three</div><h2>Pick a little flower 🌼</h2><p>Each flower is hiding a tiny note. Tap and see.</p><div class="grid"><div class="card"><button class="flower" type="button" onclick="pickFlower(this)" data-note="You make ordinary moments feel special. ❤️">🌷</button></div><div class="card"><button class="flower" type="button" onclick="pickFlower(this)" data-note="I hope you never forget how appreciated you are. ✨">🌼</button></div><div class="card"><button class="flower" type="
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <!-- Chapter three ko complete karein -->
+<button class="flower" type="button" onclick="pickFlower(this)" data-note="Your smile is literally my favorite thing. 😊">🌸</button></div>
+<div class="card"><button class="flower" type="button" onclick="pickFlower(this)" data-note="Thank you for being you, always. 🤍">🌹</button></div>
+</div>
+<p id="flowerNote">Tap a flower above to read its note…</p>
+</section>
+
+<!-- Chapter four: Love Letter -->
+<section>
+  <div class="kicker">chapter four</div>
+  <h2>A little letter for you</h2>
+  <p>Tap the envelope to open it.</p>
+  <button id="envelope" type="button" onclick="openLetter()" style="border:0;background:transparent;">💌</button>
+  <div class="letter" id="letter">
+    <h3 class="letter-title">Dear Mahi,</h3>
+    Every moment spent with you feels like a little piece of magic. Thank you for bringing so much warmth, laughter, and joy into my life. This little universe is just a small reminder of how much you mean to me.
+    <div class="signature">Always yours,<strong>❤️</strong></div>
+    <span class="end-heart">♥</span>
+  </div>
+</section>
+
+<footer>
+  <span class="finale-glow"></span>
+  <p class="end-note">Made with all my heart, just for you.</p>
+</footer>
+</main>
+
+<!-- YE SCRIPT MISSING THI -->
+<script>
+  function startSurprise() {
+    const intro = document.getElementById('intro');
+    const prompt = document.getElementById('prompt');
+    intro.classList.add('scene-running');
+    prompt.textContent = "Here it comes…";
+
+    setTimeout(() => {
+      intro.classList.add('heart-hit');
+      spawnHearts(18);
+    }, 2650);
+
+    setTimeout(() => {
+      document.getElementById('reveal').classList.add('show');
+    }, 3400);
+  }
+
+  function enterWorld() {
+    document.getElementById('intro').classList.add('dismiss');
+    spawnHearts(12);
+    revealSections();
+  }
+
+  function openSurprise() {
+    const firstSection = document.querySelector('main section');
+    if (firstSection) {
+      firstSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    spawnHearts(10);
+  }
+
+  function pickFlower(btn) {
+    const note = btn.getAttribute('data-note');
+    document.getElementById('flowerNote').textContent = note;
+    spawnHearts(5);
+  }
+
+  function openLetter() {
+    const letter = document.getElementById('letter');
+    letter.classList.toggle('show');
+    spawnHearts(8);
+  }
+
+  function spawnHearts(count) {
+    for (let i = 0; i < count; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.bottom = '-20px';
+      h.style.fontSize = (18 + Math.random() * 20) + 'px';
+      h.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4500);
+    }
+  }
+
+  // Scroll animation for sections
+  function revealSections() {
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.15 });
+    sections.forEach(s => observer.observe(s));
+  }
+  revealSections();
+</script>
+</body>
+</html>
+
