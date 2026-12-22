@@ -293,6 +293,147 @@ And if I get to live this journey all over again, I would still choose you, Mahi
       document.getElementById("timerText").textContent = `${h} : ${m} : ${s}`;
     }, 1000);
   }
+    let audioCtx = null;
+  let isPlaying = false;
+  let seqTimer = null;
+  let step = 0;
+
+  const musicBtn = document.createElement("button");
+  musicBtn.id = "musicToggle";
+  musicBtn.textContent = "🎵";
+  musicBtn.style.cssText = "position:fixed;bottom:18px;right:18px;z-index:9998;width:44px;height:44px;border-radius:50%;border:1px solid #e7c17b;background:#ffffffdd;box-shadow:0 6px 18px #70445a33;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;";
+  document.body.appendChild(musicBtn);
+
+  // Romantic chord progression: Cmaj7 - Am7 - Fmaj7 - G6
+  const chords = [
+    [130.81, 196.00, 246.94, 329.63], // Cmaj7
+    [110.00, 164.81, 220.00, 261.63], // Am7
+    [174.61, 220.00, 261.63, 329.63], // Fmaj7
+    [196.00, 246.94, 293.66, 329.63]  // G6
+  ];
+
+  // Expressive melody pattern (Hz, 0 = soft pause)
+  const melody = [
+    523.25, 0, 493.88, 392.00, 329.63, 0, 392.00, 493.88,
+    440.00, 0, 392.00, 329.63, 261.63, 0, 329.63, 392.00,
+    349.23, 0, 440.00, 523.25, 493.88, 0, 440.00, 392.00,
+    392.00, 0, 329.63, 293.66, 329.63, 0, 0, 0
+  ];
+
+  function createWarmPad(freqs, duration) {
+    if (!audioCtx || !isPlaying) return;
+    freqs.forEach((f, i) => {
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = i === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(650, audioCtx.currentTime);
+
+      const t = audioCtx.currentTime;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.045, t + 0.9);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + duration + 0.1);
+    });
+  }
+
+  function playPianoNote(freq, duration) {
+    if (!audioCtx || !isPlaying || !freq) return;
+    const t = audioCtx.currentTime;
+
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+
+    // Dual harmonic layer for soft grand-piano feel
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(freq, t);
+    osc2.type = "triangle";
+    osc2.frequency.setValueAtTime(freq * 2, t);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1400, t);
+    filter.frequency.exponentialRampToValueAtTime(420, t + duration);
+
+    const osc2Gain = audioCtx.createGain();
+    osc2Gain.gain.setValueAtTime(0.18, t);
+
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(0.11, t + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+    osc1.connect(filter);
+    osc2.connect(osc2Gain);
+    osc2Gain.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc1.start(t);
+    osc2.start(t);
+    osc1.stop(t + duration + 0.1);
+    osc2.stop(t + duration + 0.1);
+  }
+
+  function runMusicSequence() {
+    if (!isPlaying) return;
+    const beatMs = 460;
+
+    // Trigger warm chord pad every 8 steps
+    if (step % 8 === 0) {
+      const chordIndex = Math.floor(step / 8) % chords.length;
+      createWarmPad(chords[chordIndex], (beatMs * 8) / 1000 + 0.6);
+    }
+
+    // Trigger soft piano note
+    const note = melody[step % melody.length];
+    if (note > 0) {
+      playPianoNote(note, 1.8);
+    }
+
+    step++;
+    seqTimer = setTimeout(runMusicSequence, beatMs);
+  }
+
+  function playBgMusic() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    if (!isPlaying) {
+      isPlaying = true;
+      musicBtn.textContent = "🔊";
+      runMusicSequence();
+    }
+  }
+
+  function stopBgMusic() {
+    isPlaying = false;
+    clearTimeout(seqTimer);
+    musicBtn.textContent = "🔇";
+  }
+
+  musicBtn.onclick = () => {
+    if (isPlaying) stopBgMusic();
+    else playBgMusic();
+  };
+
+  const origStartSurprise = startSurprise;
+  startSurprise = function() {
+    playBgMusic();
+    origStartSurprise();
+  };
   
 </script>
 </body>
