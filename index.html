@@ -9,10 +9,102 @@ section{text-align:center;padding:48px 0}.kicker{font:11px Arial;letter-spacing:
 .intro-screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:radial-gradient(circle at 50% 35%,#fff 0,#ffe8f0 38%,#eadfff 100%);transition:opacity .8s,visibility .8s}
 .intro-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}.intro-stars{color:#c77b9b;letter-spacing:.5em;font-size:20px}.intro-small{font:11px Arial;letter-spacing:.2em;text-transform:uppercase;color:#a65c79;margin:16px 0 0}.intro-name{font-size:clamp(2.5rem,12vw,4rem);color:#a34269;margin:8px}.heart-stage{position:relative;width:220px;height:190px;display:grid;place-items:center}.big-heart{font-family:Arial;font-size:150px;line-height:1;color:#e96b91;text-shadow:0 12px 30px #d65c8a66;animation:beat 1.4s infinite}.arrow{position:absolute;font-size:74px;color:#70485b;left:-5px;top:55px;transform:rotate(-24deg);animation:fly 2.2s ease-in-out infinite}.shoot-btn{border:0;border-radius:50%;width:60px;height:60px;background:white;box-shadow:0 8px 25px #9d577733;font-size:27px}.reveal-photo{display:none;max-width:340px;width:100%}.reveal-photo.show{display:block;animation:rise .8s ease}.reveal-photo img{width:min(68vw,245px);height:min(68vw,245px);object-fit:cover;border-radius:50%;border:7px solid white;box-shadow:0 12px 38px #a34e7555}.reveal-photo p{font-size:1.25rem;color:#9b4567;line-height:1.5}.reveal-photo p span{font-size:1rem;color:#70485b}
 @keyframes beat{50%{transform:scale(1.09)}}@keyframes fly{0%,65%{transform:translate(-12px,0) rotate(-24deg);opacity:.75}80%,100%{transform:translate(125px,8px) rotate(-24deg);opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Premium fairytale opening */
+.intro-screen{overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#fffdf8 0,#fbe8ef 45%,#e8d9ee 100%)}
+.intro-name{font-family:Georgia,serif;font-size:clamp(2.1rem,8vw,3.2rem);letter-spacing:.02em;text-shadow:0 3px 15px #c88da755}
+.fairytale-scene{position:relative;width:min(100%,560px);height:clamp(330px,58vh,475px);margin:4px auto 0;isolation:isolate}
+.scene-glow{position:absolute;width:310px;height:300px;left:50%;top:5px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff9e8 0,#f8d8e4a8 45%,transparent 72%);filter:blur(5px)}
+.grand-table{position:absolute;z-index:1;left:50%;bottom:48px;transform:translateX(-50%);width:min(88%,440px);height:78px;filter:drop-shadow(0 15px 12px #71465b35)}
+.table-top{height:20px;border-radius:50%;background:linear-gradient(180deg,#fff5df,#c79a60 52%,#8c5d4c);border:2px solid #e9c987;box-shadow:0 0 0 4px #fff8e7,0 5px 15px #80516a30}
+.table-front{height:37px;margin:-2px 13px 0;background:linear-gradient(90deg,#75465b,#c18b69 45%,#75465b);border:2px solid #d8b477;border-top:0;border-radius:0 0 9px 9px}
+.table-leg{position:absolute;top:51px;width:13px;height:26px;background:linear-gradient(90deg,#70475a,#d2a36b,#70475a);border-radius:0 0 4px 4px}.table-leg.left{left:34px}.table-leg.right{right:34px}
+.table-gem{position:absolute;top:-18px;left:50%;transform:translateX(-50%);color:#fff2bd;text-shadow:0 0 9px #d6a34e;font-size:19px}
+.heart-frame{position:absolute;z-index:3;left:50%;top:28px;transform:translateX(-50%);width:clamp(205px,48vw,285px);height:clamp(205px,48vw,285px);filter:drop-shadow(0 18px 22px #9e4b6d55)}
+.heart-frame:before{content:"";position:absolute;inset:7px;border:2px solid #d5a64e;border-radius:48%;transform:rotate(-45deg) scale(.75);opacity:.9}
+.heart-halves{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.heart-half{position:absolute;top:0;width:50%;height:100%;overflow:hidden;font-family:Arial,sans-serif;font-size:clamp(205px,48vw,285px);line-height:1;color:#c83d68;text-shadow:inset 0 0 12px #fff,0 5px 0 #8c294d,0 12px 24px #8c294d55;transition:transform 1.15s cubic-bezier(.2,.8,.2,1);background:linear-gradient(145deg,#ffb6c9 2%,#e85b83 35%,#a91f50 72%,#6f173d);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.heart-left{left:0;clip-path:inset(0 0 0 0);transform-origin:100% 50%;text-align:right;padding-right:0}
+.heart-right{right:0;clip-path:inset(0 0 0 0);transform-origin:0 50%;text-align:left;padding-left:0}
+.heart-crown{position:absolute;z-index:5;top:4px;left:50%;transform:translateX(-50%);color:#f8dc98;font-size:28px;text-shadow:0 2px 8px #8e4a60}
+.heart-spark{position:absolute;z-index:5;right:8%;top:28%;color:#fff8d8;font-size:28px;text-shadow:0 0 12px white;animation:twinkle 1.8s infinite}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.7) rotate(30deg)}}
+.doll{position:absolute;z-index:5;left:-120px;bottom:105px;width:105px;height:175px;transition:none;filter:drop-shadow(0 8px 8px #70445a35)}
+.doll svg{width:100%;height:100%;overflow:visible}
+.doll-bow{position:absolute;width:53px;height:60px;right:-27px;top:67px;transform:rotate(25deg)}
+.scene-caption{position:absolute;z-index:6;bottom:12px;width:100%;text-align:center;color:#9a5570;font:12px Arial;letter-spacing:.08em}
+.fired-arrow{position:absolute;z-index:7;left:14%;top:44%;font-size:48px;color:#8b5a46;opacity:0;transform:rotate(-12deg)}
+.start-scene{position:relative;z-index:9;width:auto;height:auto;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#a64d70,#713552);color:#fff8ef;font:14px Georgia;letter-spacing:.04em;box-shadow:0 9px 25px #71355245;border:1px solid #e7c17b}
+.start-scene span{color:#ffe4a5;margin-right:8px}
+#intro.scene-running .doll{animation:doll-walk 2.1s ease-in-out forwards}
+#intro.scene-running .doll-bow{animation:bow-draw 2.1s ease-in-out forwards}
+#intro.scene-running .fired-arrow{animation:arrow-shot .65s cubic-bezier(.2,.7,.3,1) 2.05s forwards}
+#intro.heart-hit .heart-left{transform:translateX(-34px) rotate(-13deg)}
+#intro.heart-hit .heart-right{transform:translateX(34px) rotate(13deg)}
+#intro.heart-hit .heart-frame{animation:heart-hit .35s ease 2}
+#intro.heart-hit .heart-crown{opacity:0}
+@keyframes doll-walk{0%{left:-120px;transform:translateY(0)}15%{transform:translateY(-5px)}30%{transform:translateY(0)}45%{transform:translateY(-5px)}60%{transform:translateY(0)}82%{left:calc(50% - 190px);transform:translateY(-3px)}100%{left:calc(50% - 190px);transform:translateY(0)}}
+@keyframes bow-draw{0%,70%{transform:rotate(25deg)}85%,100%{transform:rotate(8deg) scale(1.08)}}
+@keyframes arrow-shot{0%{opacity:0;left:20%;top:44%;transform:rotate(-12deg) scale(.8)}15%{opacity:1}100%{opacity:1;left:52%;top:31%;transform:rotate(-12deg) scale(1.15)}}
+@keyframes heart-hit{25%{transform:translateX(-50%) scale(1.08)}55%{transform:translateX(-50%) scale(.96)}100%{transform:translateX(-50%) scale(1)}}
+#intro.scene-running .start-scene{opacity:.5;pointer-events:none}
+#intro .reveal-photo{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-42%);width:min(88%,360px);padding:18px 12px;background:#fffaf4ee;border:1px solid #e5c17e;border-radius:24px;box-shadow:0 18px 55px #70445a35}
+#intro .reveal-photo.show{display:block;animation:photo-reveal .9s ease forwards}
+@keyframes photo-reveal{from{opacity:0;transform:translate(-50%,-35%) scale(.82)}to{opacity:1;transform:translate(-50%,-42%) scale(1)}}
+@media(max-width:390px){.fairytale-scene{height:330px}.doll{transform:scale(.85);transform-origin:bottom left}.heart-frame{top:24px}.grand-table{bottom:43px}}
+@media(prefers-reduced-motion:reduce){.intro-screen *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head><body>
-<div id="intro" class="intro-screen"><div class="intro-stars">✦　·　✧　·　✦</div><p class="intro-small">A little surprise for</p><h1 class="intro-name">Mahi ❤️</h1>
-<div class="heart-stage"><div class="big-heart">♥</div><div class="arrow">➶</div></div><p id="prompt">Tap the arrow to open your surprise</p><button class="shoot-btn" id="shoot">🏹</button>
-<div class="reveal-photo" id="reveal"><img src="assets/mahi-opening.jpg" alt="Mahi"><p>There you are, Mahi…<br><span>The most beautiful part of my little universe. ❤️</span></p><button class="primary" id="enter">Enter our little world ✨</button></div></div>
+<div id="intro" class="intro-screen">
+  <div class="intro-stars">✦　·　✧　·　✦</div>
+  <p class="intro-small">A little surprise, made with love</p>
+  <h1 class="intro-name">For Mahi ❤️</h1>
+
+  <div class="fairytale-scene" id="fairytaleScene">
+    <div class="scene-glow"></div>
+    <div class="grand-table">
+      <div class="table-top"></div><div class="table-front"></div>
+      <div class="table-leg left"></div><div class="table-leg right"></div>
+      <div class="table-gem">✦</div>
+    </div>
+
+    <div class="doll" id="doll" aria-hidden="true">
+      <svg viewBox="0 0 120 190" role="img" aria-label="A cute fairytale doll holding a bow">
+        <ellipse cx="52" cy="181" rx="34" ry="6" fill="#8e5870" opacity=".18"/>
+        <path d="M28 46 Q17 8 55 8 Q91 9 83 52 L76 73 L30 70Z" fill="#543047"/>
+        <path d="M31 48 Q23 21 47 17 Q72 9 82 36 Q85 61 67 70 L34 64Z" fill="#704158"/>
+        <ellipse cx="57" cy="52" rx="27" ry="31" fill="#ffd8c8"/>
+        <path d="M31 42 Q29 15 57 15 Q83 17 83 44 Q71 30 59 31 Q46 41 31 42" fill="#543047"/>
+        <circle cx="47" cy="52" r="2.5" fill="#49303c"/><circle cx="67" cy="52" r="2.5" fill="#49303c"/>
+        <path d="M52 65 Q57 69 63 65" fill="none" stroke="#c56f82" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="39" cy="61" r="5" fill="#f5a5a7" opacity=".55"/><circle cx="75" cy="61" r="5" fill="#f5a5a7" opacity=".55"/>
+        <path d="M36 82 Q56 72 77 84 L91 139 Q58 155 23 139Z" fill="#b94f78"/>
+        <path d="M37 84 Q56 95 76 84 L82 113 Q57 124 31 112Z" fill="#e9a0b7"/>
+        <path d="M31 111 Q57 124 83 111 L99 150 Q57 169 16 150Z" fill="#f4c3d2"/>
+        <path d="M29 92 L12 122 L20 128 L43 105 M78 94 L93 116 L87 124 L68 106" fill="none" stroke="#ffd8c8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M39 151 L35 174 M73 151 L78 174" stroke="#ffd8c8" stroke-width="10" stroke-linecap="round"/>
+        <path d="M25 175 Q36 169 46 176 L46 183 L22 183Z M69 176 Q80 169 91 176 L94 183 L70 183Z" fill="#80506b"/>
+        <path d="M26 25 Q10 18 20 5 Q35 4 38 19 M76 20 Q90 5 98 19 Q93 33 79 33" fill="#d7a34d"/>
+        <path d="M91 84 Q106 100 91 118 Q76 100 91 84Z" fill="#d6a64f" opacity=".8"/>
+      </svg>
+      <div class="doll-bow"><svg viewBox="0 0 90 100"><path d="M45 7 Q4 9 12 50 Q18 83 45 50 Q72 83 78 50 Q86 9 45 7Z" fill="none" stroke="#9a5c78" stroke-width="4"/><path d="M45 7 L45 94" stroke="#d6a34e" stroke-width="3"/><path d="M45 50 L45 7" stroke="#fff" stroke-width="2"/></svg></div>
+    </div>
+
+    <div class="heart-frame" id="heartFrame">
+      <div class="heart-crown">✦</div>
+      <div class="heart-halves">
+        <div class="heart-half heart-left">♥</div>
+        <div class="heart-half heart-right">♥</div>
+      </div>
+      <div class="heart-spark">✧</div>
+    </div>
+    <div class="fired-arrow" id="firedArrow">➶</div>
+    <div class="scene-caption" id="prompt">A little heart holds a little surprise…</div>
+  </div>
+
+  <button class="shoot-btn start-scene" id="shoot"><span>✧</span> Begin the surprise</button>
+  <div class="reveal-photo" id="reveal"><img src="assets/mahi-opening.jpg" alt="Mahi"><p>There you are, Mahi…<br><span>The most beautiful part of my little universe. ❤️</span></p><button class="primary" id="enter">Enter our little world ✨</button></div>
+</div>
 <main class="wrap"><header class="hero"><div class="kicker">a little something made for you</div><h1>A Little Universe<br>Called You ❤️</h1><p class="sub">Some memories deserve their own little place. I made this one for us.</p><button class="primary" id="open">Open your surprise ✨</button></header>
 <section><div class="kicker">chapter one</div><h2>The day it all began</h2><p>Every lovely story has a first little moment. This one is ours.</p><div class="card"><video controls playsinline preload="metadata"><source src="assets/first-conversation.mp4" type="video/mp4"></video><p>Our first conversation — the beginning of a memory. ❤️</p></div></section>
 <section><div class="kicker">chapter two</div><h2>A moment to keep</h2><div class="polaroid"><img class="photo" src="assets/couple-selfie.webp" alt="The two of us"><div class="caption">One frame, a whole lot of memories. ❤️</div></div><div class="polaroid"><img class="photo" src="assets/her-portrait.jpg" alt="A portrait"><div class="caption">A little pause, just to admire this moment. 🌸</div></div></section>
@@ -30,7 +122,45 @@ And if I get to live this journey all over again, I would still choose you, Mahi
 <div class="signature">With all my love,<strong>Your person, always… ❤️</strong>Two years down, a lifetime of memories to create.<span class="end-heart">♥</span><div class="end-note">Our story is still being written…</div><strong>Forever yours. ✨</strong></div></div></section><footer style="text-align:center;padding:30px">Two years, countless memories, one beautiful story. ❤️</footer></main>
 <script>
 function hearts(n){for(let i=0;i<n;i++){let e=document.createElement('span');e.className='heart';e.textContent=['💗','💕','✨','❤️'][Math.floor(Math.random()*4)];e.style.left=Math.random()*95+'vw';e.style.bottom='-20px';e.style.fontSize=(14+Math.random()*18)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}}
-document.getElementById('shoot').onclick=()=>{document.getElementById('prompt').style.display='none';document.getElementById('shoot').style.display='none';document.querySelector('.big-heart').style.animation='none';document.querySelector('.arrow').style.animation='none';document.getElementById('reveal').classList.add('show');hearts(22)};
+let soundCtx;
+function sound(type){
+  try{
+    soundCtx=soundCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(soundCtx.state==="suspended") soundCtx.resume();
+    const now=soundCtx.currentTime;
+    if(type==="slide"){
+      const length=.8, count=Math.floor(soundCtx.sampleRate*length);
+      const buffer=soundCtx.createBuffer(1,count,soundCtx.sampleRate), data=buffer.getChannelData(0);
+      for(let i=0;i<count;i++){const fade=1-i/count;data[i]=(Math.random()*2-1)*fade*.45;}
+      const noise=soundCtx.createBufferSource();noise.buffer=buffer;
+      const filter=soundCtx.createBiquadFilter();filter.type="lowpass";filter.frequency.setValueAtTime(900,now);filter.frequency.exponentialRampToValueAtTime(180,now+.75);
+      const gain=soundCtx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.18,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.8);
+      noise.connect(filter);filter.connect(gain);gain.connect(soundCtx.destination);noise.start(now);noise.stop(now+.82);
+    }else{
+      const osc=soundCtx.createOscillator(), gain=soundCtx.createGain();
+      osc.type="triangle";osc.frequency.setValueAtTime(145,now);osc.frequency.exponentialRampToValueAtTime(48,now+.22);
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.42,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+.3);
+      osc.connect(gain);gain.connect(soundCtx.destination);osc.start(now);osc.stop(now+.32);
+    }
+  }catch(e){}
+}
+let sceneStarted=false;
+document.getElementById('shoot').onclick=()=>{
+  if(sceneStarted)return;sceneStarted=true;
+  const intro=document.getElementById('intro');
+  intro.classList.add('scene-running');
+  document.getElementById('prompt').textContent='A little magic is on its way…';
+  sound('slide');
+  setTimeout(()=>sound('slide'),850);
+  setTimeout(()=>{
+    sound('hit');intro.classList.add('heart-hit');hearts(22);
+    document.getElementById('prompt').textContent='A little surprise, just for you…';
+  },2700);
+  setTimeout(()=>{
+    document.getElementById('reveal').classList.add('show');
+    document.getElementById('shoot').style.display='none';
+  },3450);
+};
 document.getElementById('enter').onclick=()=>{document.getElementById('intro').classList.add('dismiss');hearts(20)};
 document.getElementById('open').onclick=()=>document.querySelector('section').scrollIntoView({behavior:'smooth'});
 document.querySelectorAll('.flower[data-note]').forEach(b=>b.onclick=()=>{document.getElementById('flowerNote').textContent=b.dataset.note;hearts(5)});
